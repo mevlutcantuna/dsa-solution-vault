@@ -1,14 +1,19 @@
 function maxProfit(prices: number[]): number {
-    let max = 0;
-    let minPrice = Infinity;
+    let buy = 0;
+    let sell = 1;
+    let result = 0;
 
-    for (let i = 0; i < prices.length; i++) {
-        if(prices[i] < minPrice){
-            minPrice = prices[i];
-        }else {
-            max = Math.max(max, prices[i] - minPrice);
+    while (sell < prices.length) {
+        const profit = prices[sell] - prices[buy];
+
+        if (profit < 0) {
+            buy = sell;
+        } else if (profit > result) {
+            result = profit;
         }
+
+        sell++;
     }
 
-    return max;
-};
+    return result;
+}
