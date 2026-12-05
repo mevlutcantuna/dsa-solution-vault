@@ -9,10 +9,9 @@ function isValid(s: string): boolean {
 
     for (const char of s) {
         if (char === '{' || char === '[' ||char === '('){
-            stack.unshift(char)
-        }else{
-            if(stack[0] === parentheses[char]) stack.shift()
-            else return false
+            stack.push(char)
+        }else if (stack.pop() !== parentheses[char]) {
+            return false;
         }
     }
 
