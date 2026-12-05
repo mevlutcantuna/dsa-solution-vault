@@ -1,7 +1,6 @@
 function isValid(s: string): boolean {
     let stack = [];
     let opens = ['{', '[', '(']
-    let closes = ['}', ']', ')']
     let parentheses = {
         '}': '{',
         ']': '[',
