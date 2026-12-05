@@ -8,7 +8,7 @@ function isValid(s: string): boolean {
     }
 
     for (const char of s) {
-        if (opens.includes(char)){
+        if (char === '{' || char === '[' ||char === '('){
             stack.unshift(char)
         }else{
             if(stack[0] === parentheses[char]) stack.shift()
