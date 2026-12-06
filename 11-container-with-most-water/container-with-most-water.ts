@@ -1,21 +1,18 @@
 function maxArea(height: number[]): number {
-    let max = -Infinity;
     let left = 0;
     let right = height.length - 1;
+    let max = 0;
 
-    while(left<right){
-        const width = right - left;
+    while(left < right){
         const minHeight = Math.min(height[left], height[right]);
-        const area = width * minHeight;
+        const width = right - left;
+        const area = minHeight * width;
 
-        if(height[left] < height[right]) left++
-        else if(height[left] > height[right]) right--
-        else {
-            left++
+        if(height[left] > height[right]){
             right--
-        }
+        }else left++
 
-        max = Math.max(max, area)
+        max = Math.max(area,max)
     }
 
     return max
