@@ -3,24 +3,27 @@ class MinStack {
     min: number | null;
 
     constructor() {
-        this.stack = [];
+        this.stack = []
+        this.min = null;
     }
 
     push(value: number): void {
-        const min = this.stack.length > 0 ? (this.stack[0].min > value ? value : this.stack[0].min) : value;
-        this.stack.unshift({ value, min });
+        const min = (this.min !== null && (this.min < value)) ? this.min : value;
+        this.stack.unshift({ value, min })
+        this.min = min
     }
 
     pop(): void {
-        this.stack.shift();
+        this.min = this.stack[1]?.min ?? null
+        this.stack.shift()
     }
 
     top(): number {
-        return this.stack[0].value;
+        return this.stack[0].value
     }
 
     getMin(): number {
-        return this.stack[0].min;
+        return this.min;
     }
 }
 
