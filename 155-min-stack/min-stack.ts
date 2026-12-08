@@ -9,17 +9,17 @@ class MinStack {
 
     push(value: number): void {
         const min = (this.min !== null && (this.min < value)) ? this.min : value;
-        this.stack.unshift({ value, min })
+        this.stack.push({ value, min })
         this.min = min
     }
 
     pop(): void {
-        this.min = this.stack[1]?.min ?? null
-        this.stack.shift()
+        this.min = this.stack[this.stack.length - 2]?.min ?? null
+        this.stack.pop()
     }
 
     top(): number {
-        return this.stack[0].value
+        return this.stack[this.stack.length - 1].value
     }
 
     getMin(): number {
